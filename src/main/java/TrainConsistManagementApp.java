@@ -78,3 +78,16 @@ formation.add("Guard");
 formation.add("Sleeper"); // duplicate (ignored automatically)
 
 System.out.println("Final Train Formation: " + formation);
+
+// ===== UC6: Map Bogie to Capacity (HashMap) =====
+System.out.println("\n--- UC6: Bogie Capacity Mapping ---");
+
+Map<String, Integer> bogieCapacity = new HashMap<>();
+
+bogieCapacity.put("Sleeper", 72);
+bogieCapacity.put("AC Chair", 78);
+bogieCapacity.put("First Class", 24);
+
+for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
+        System.out.println(entry.getKey() + " -> Capacity: " + entry.getValue());
+        }
