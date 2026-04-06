@@ -238,3 +238,27 @@ PassengerBogie p3 = new PassengerBogie("First Class", 0);
 } catch (InvalidCapacityException e) {
         System.out.println(e.getMessage());
         }
+
+// ===== UC15: Safe Cargo Assignment (try-catch-finally) =====
+        System.out.println("\n--- UC15: Safe Cargo Assignment ---");
+
+GoodsBogie g1 = new GoodsBogie("Cylindrical", "Petroleum"); // valid
+GoodsBogie g2 = new GoodsBogie("Rectangular", "Coal");      // will fail
+
+try {
+assignCargo(g1, "Petroleum"); // valid
+} catch (CargoSafetyException e) {
+        System.out.println("Error: " + e.getMessage());
+        } finally {
+        System.out.println("Assignment completed for g1");
+}
+
+        try {
+assignCargo(g2, "Petroleum"); // invalid
+} catch (CargoSafetyException e) {
+        System.out.println("Error: " + e.getMessage());
+        } finally {
+        System.out.println("Assignment completed for g2");
+}
+
+        System.out.println("System running normally after cargo checks.");
