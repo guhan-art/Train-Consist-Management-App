@@ -147,3 +147,21 @@ int totalSeats = bogieList.stream()
         .reduce(0, Integer::sum);    // sum all values
 
 System.out.println("Total Seating Capacity: " + totalSeats);
+
+// ===== UC11: Validate Train ID & Cargo Codes (Regex) =====
+System.out.println("\n--- UC11: Validate Train ID & Cargo Codes ---");
+
+String trainId = "TRN-1234";
+String cargoCode = "PET-AB";
+
+Pattern trainPattern = Pattern.compile("TRN-\\d{4}");
+Pattern cargoPattern = Pattern.compile("PET-[A-Z]{2}");
+
+Matcher trainMatcher = trainPattern.matcher(trainId);
+Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
+
+boolean isTrainValid = trainMatcher.matches();
+System.out.println("Train ID (" + trainId + ") valid: " + isTrainValid);
+
+boolean isCargoValid = cargoMatcher.matches();
+System.out.println("Cargo Code (" + cargoCode + ") valid: " + isCargoValid);
