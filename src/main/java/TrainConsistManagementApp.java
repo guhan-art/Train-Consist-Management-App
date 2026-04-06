@@ -220,3 +220,21 @@ System.out.println("Loop Result Size: " + loopResult.size());
 
         System.out.println("Loop Time (ns): " + loopTime);
 System.out.println("Stream Time (ns): " + streamTime);
+
+// ===== UC14: Handle Invalid Bogie Capacity =====
+System.out.println("\n--- UC14: Invalid Bogie Capacity Handling ---");
+
+try {
+
+PassengerBogie p1 = new PassengerBogie("Sleeper", 72);
+PassengerBogie p2 = new PassengerBogie("AC Chair", 56);
+
+    System.out.println("Created bogies successfully:");
+    System.out.println(p1.name + " -> " + p1.capacity);
+    System.out.println(p2.name + " -> " + p2.capacity);
+
+PassengerBogie p3 = new PassengerBogie("First Class", 0);
+
+} catch (InvalidCapacityException e) {
+        System.out.println(e.getMessage());
+        }
