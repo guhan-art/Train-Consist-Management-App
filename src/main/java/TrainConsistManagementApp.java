@@ -64,3 +64,17 @@ train.removeFirst();
 train.removeLast();
 
 System.out.println("Final Train Consist: " + train);
+
+// ===== UC5: Preserve Insertion Order using LinkedHashSet =====
+System.out.println("\n--- UC5: Train Formation (LinkedHashSet) ---");
+
+Set<String> formation = new LinkedHashSet<>();
+
+formation.add("Engine");
+formation.add("Sleeper");
+formation.add("Cargo");
+formation.add("Guard");
+
+formation.add("Sleeper"); // duplicate (ignored automatically)
+
+System.out.println("Final Train Formation: " + formation);
