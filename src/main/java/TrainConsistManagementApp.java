@@ -106,3 +106,18 @@ bogieList.add(new Bogie("Sleeper", 72));
         for (Bogie b : bogieList) {
         System.out.println(b.name + " -> Capacity: " + b.capacity);
 }
+
+        // ===== UC8: Filter Passenger Bogies using Streams =====
+System.out.println("\n--- UC8: Filter Bogies (Capacity > 60) ---");
+
+List<Bogie> filteredBogies = bogieList.stream()
+        .filter(b -> b.capacity > 60)
+        .toList();   // use collect(...) if older Java
+
+if (filteredBogies.isEmpty()) {
+        System.out.println("No bogies match the filter condition.");
+} else {
+        for (Bogie b : filteredBogies) {
+        System.out.println(b.name + " -> Capacity: " + b.capacity);
+    }
+}
