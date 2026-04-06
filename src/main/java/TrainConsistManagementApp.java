@@ -165,3 +165,20 @@ System.out.println("Train ID (" + trainId + ") valid: " + isTrainValid);
 
 boolean isCargoValid = cargoMatcher.matches();
 System.out.println("Cargo Code (" + cargoCode + ") valid: " + isCargoValid);
+
+// ===== UC12: Safety Compliance Check for Goods Bogies =====
+System.out.println("\n--- UC12: Safety Compliance Check ---");
+
+List<GoodsBogie> goodsList = new ArrayList<>();
+
+goodsList.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        goodsList.add(new GoodsBogie("Rectangular", "Coal"));
+        goodsList.add(new GoodsBogie("Open", "Grain"));
+
+boolean isSafe = goodsList.stream()
+        .allMatch(b ->
+                !b.type.equalsIgnoreCase("Cylindrical") ||
+                        b.cargo.equalsIgnoreCase("Petroleum")
+        );
+
+System.out.println("Train Safety Compliance: " + isSafe);
