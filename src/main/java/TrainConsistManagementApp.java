@@ -182,3 +182,41 @@ boolean isSafe = goodsList.stream()
         );
 
 System.out.println("Train Safety Compliance: " + isSafe);
+
+// ===== UC13: Performance Comparison (Loops vs Streams) =====
+System.out.println("\n--- UC13: Performance Comparison ---");
+
+List<Bogie> perfList = new ArrayList<>();
+
+for (int i = 0; i < 100000; i++) {
+        perfList.add(new Bogie("Sleeper", 72));
+        perfList.add(new Bogie("AC Chair", 56));
+        perfList.add(new Bogie("First Class", 24));
+        }
+
+long startLoop = System.nanoTime();
+
+List<Bogie> loopResult = new ArrayList<>();
+for (Bogie b : perfList) {
+        if (b.capacity > 60) {
+        loopResult.add(b);
+    }
+            }
+
+long endLoop = System.nanoTime();
+long loopTime = endLoop - startLoop;
+
+long startStream = System.nanoTime();
+
+List<Bogie> streamResult = perfList.stream()
+        .filter(b -> b.capacity > 60)
+        .toList(); // replace if needed
+
+long endStream = System.nanoTime();
+long streamTime = endStream - startStream;
+
+System.out.println("Loop Result Size: " + loopResult.size());
+        System.out.println("Stream Result Size: " + streamResult.size());
+
+        System.out.println("Loop Time (ns): " + loopTime);
+System.out.println("Stream Time (ns): " + streamTime);
