@@ -91,3 +91,18 @@ bogieCapacity.put("First Class", 24);
 for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
         System.out.println(entry.getKey() + " -> Capacity: " + entry.getValue());
         }
+
+// ===== UC7: Sort Bogies by Capacity (Comparator) =====
+        System.out.println("\n--- UC7: Sort Bogies by Capacity ---");
+
+List<Bogie> bogieList = new ArrayList<>();
+
+bogieList.add(new Bogie("Sleeper", 72));
+        bogieList.add(new Bogie("AC Chair", 56));
+        bogieList.add(new Bogie("First Class", 24));
+
+        bogieList.sort(Comparator.comparingInt(b -> b.capacity));
+
+        for (Bogie b : bogieList) {
+        System.out.println(b.name + " -> Capacity: " + b.capacity);
+}
