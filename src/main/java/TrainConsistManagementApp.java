@@ -121,3 +121,20 @@ if (filteredBogies.isEmpty()) {
         System.out.println(b.name + " -> Capacity: " + b.capacity);
     }
 }
+
+// ===== UC9: Group Bogies by Type =====
+            System.out.println("\n--- UC9: Group Bogies by Type ---");
+
+Map<String, List<Bogie>> grouped = bogieList.stream()
+        .collect(Collectors.groupingBy(b -> b.name));
+
+if (grouped.isEmpty()) {
+        System.out.println("No bogies to group.");
+} else {
+        for (Map.Entry<String, List<Bogie>> entry : grouped.entrySet()) {
+        System.out.println(entry.getKey() + " :");
+        for (Bogie b : entry.getValue()) {
+        System.out.println("   " + b.name + " -> Capacity: " + b.capacity);
+            }
+        }
+}
