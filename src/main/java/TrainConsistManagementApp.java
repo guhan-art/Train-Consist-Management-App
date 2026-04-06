@@ -46,3 +46,21 @@ bogieIds.add("BG101");
 bogieIds.add("BG102");
 
 System.out.println("Unique Bogie IDs: " + bogieIds);
+
+// ===== UC4: Maintain Ordered Train Consist (LinkedList) =====
+System.out.println("\n--- UC4: Ordered Train Consist ---");
+
+LinkedList<String> train = new LinkedList<>();
+
+train.add("Engine");
+train.add("Sleeper");
+train.add("AC");
+train.add("Cargo");
+train.add("Guard");
+
+train.add(2, "Pantry");
+
+train.removeFirst();
+train.removeLast();
+
+System.out.println("Final Train Consist: " + train);
