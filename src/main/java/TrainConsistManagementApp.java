@@ -138,3 +138,12 @@ if (grouped.isEmpty()) {
             }
         }
 }
+
+// ===== UC10: Count Total Seats using reduce() =====
+                    System.out.println("\n--- UC10: Total Seating Capacity ---");
+
+int totalSeats = bogieList.stream()
+        .map(b -> b.capacity)        // extract capacity
+        .reduce(0, Integer::sum);    // sum all values
+
+System.out.println("Total Seating Capacity: " + totalSeats);
